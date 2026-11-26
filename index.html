@@ -1479,7 +1479,7 @@ async function pgSettings(tok) {
 const IMP_TYPES = [['bus', 'Автобус'], ['trolleybus', 'Тролейбус'], ['tram', 'Трамвай'], ['metro', 'Метро / залізниця'], ['monorail', 'Монорейка'], ['funicular', 'Фунікулер'], ['other', 'Інше']];
 const IMP_STATUSES = [
   ['active', 'Експлуатується'], ['not_here', 'Не експлуатувався у цьому місті'], ['inactive', 'Не експлуатується'],
-  ['withdrawn', 'Виведений з експлуатації / очікує списання'], ['written_off', 'Списаний'], ['unknown', 'Місцезнаходження і доля невідомі'],
+  ['withdrawn', 'Виведений з експлуатації / очікує списання'], ['written_off', 'Списаний'], ['damaged', 'Постраждав внаслідок бойових дій'], ['unknown', 'Місцезнаходження і доля невідомі'],
   ['rebuilt', 'КВР/модернізація'], ['renumbered', 'Перенумеровано/передано'], ['plate_changed', 'Зміна держномера']
 ];
 const IMP_COLS = {
@@ -1543,6 +1543,7 @@ function impStatus(v) {
   if (/^експлуат|^працю|^діє/.test(t)) return 'active';
   if (/^не експлуат/.test(t)) return 'inactive';
   if (/списан/.test(t)) return 'written_off';
+  if (/постражд|бойов|обстріл/.test(t)) return 'damaged';
   if (/виведен|очікує/.test(t)) return 'withdrawn';
   if (/невідом/.test(t)) return 'unknown';
   if (/квр|модерн/.test(t)) return 'rebuilt';
